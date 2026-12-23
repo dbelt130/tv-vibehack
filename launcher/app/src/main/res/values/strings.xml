@@ -20,4 +20,6 @@
     <string name="cant_open">Can\'t open %1$s</string>
     <string name="date_format">EEEE  d MMMM</string>
     <string name="dream_name">Clock</string>
+    <string name="next_game">Next game</string>
+    <string name="live_now">Live now</string>
 </resources>

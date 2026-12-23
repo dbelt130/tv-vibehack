@@ -22,6 +22,25 @@
     <!-- The TV's Live TV / tuner app, offered at the end of the Inputs menu. Leave empty to omit. -->
     <string name="live_tv_package" translatable="false">com.mediatek.wwtv.tvcenter</string>
 
+    <!-- Screensaver weather (Open-Meteo, no key): place name shown, coordinates, and
+         "fahrenheit" or "celsius". -->
+    <string name="weather_place" translatable="false">Bonner Springs</string>
+    <string name="weather_latitude" translatable="false">39.0597</string>
+    <string name="weather_longitude" translatable="false">-94.8836</string>
+    <string name="weather_units" translatable="false">fahrenheit</string>
+
+    <!-- Screensaver next game, from ESPN's public schedule. team_id is the number in the team's
+         espn.com URL (Kansas men's basketball: espn.com/mens-college-basketball/team/_/id/2305).
+         Leave team_id empty to hide the panel. -->
+    <string name="team_id" translatable="false">2305</string>
+    <string name="team_name" translatable="false">KU</string>
+    <string name="team_label" translatable="false">KU Basketball</string>
+    <string name="team_sport" translatable="false">basketball/mens-college-basketball</string>
+
+    <!-- Screensaver headlines: any RSS feed. Leave news_feed empty to hide the panel. -->
+    <string name="news_label" translatable="false">CNBC  \u00b7  Top headlines</string>
+    <string name="news_feed" translatable="false">https://www.cnbc.com/id/100003114/device/rss/rss.html</string>
+
     <!-- Tiles per row in the grid; the dock always has this many slots. -->
     <integer name="columns">4</integer>
 </resources>

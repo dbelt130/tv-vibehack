@@ -80,8 +80,7 @@ A home screen that is yours again:
   network you're on) and Settings.
 - **A greeting, a large thin clock and the date**, set in
   [Outfit](https://fonts.google.com/specimen/Outfit).
-- **A matching Clock screensaver**, optional, that drifts around the screen so nothing burns in,
-  with the weather and your team's next game top right and the morning's headlines underneath.
+- **A matching Clock screensaver**, optional, that drifts around the screen so nothing burns in.
 
 And a TV that stops working against you: no sponsored rows, no "Discover" nags, no analytics
 phoning home, no apps you never asked for.
@@ -179,35 +178,15 @@ remembered when you come back, even after the app list changes.
 <details>
 <summary><strong>Optional: the Clock screensaver</strong></summary>
 
-A large thin clock and the date over an ambient glow, in the launcher's style, with three small
-panels around it:
-
-- **Top right: the weather** for one place (from [Open-Meteo](https://open-meteo.com), no account
-  or key), and **your team's next game** beside it: opponent with AP ranking, day, tip-off time and
-  TV channel, or the live score while a game is on (from ESPN's public schedule).
-- **Lower middle: top headlines** from any RSS feed (CNBC's Top News by default), one at a time,
-  changing every 12 seconds.
-
-Every minute the clock drifts to a new spot clear of the panels, the glow shifts colour and the
-panels move a few pixels, so nothing burns in. The system runs it only while the TV is idle. Turn
-it on over ADB, or pick "Clock" in the TV's screensaver settings:
+A large thin clock and the date over an ambient glow, in the launcher's style. Every minute the
+clock drifts to a new spot and the glow shifts colour. The system runs it only while the TV is
+idle. Turn it on over ADB, or pick "Clock" in the TV's screensaver settings:
 
 ```bash
 tools/venv/bin/python -I tools/tv.py 'settings put secure screensaver_components com.gathin.tvhome/.ClockDream; settings put secure screensaver_enabled 1'
 ```
 
 It starts after the TV's "screen off" idle time (`settings get system screen_off_timeout`).
-
-The feeds are fetched when the screensaver starts, so the first one of the morning shows that
-morning's headlines, and again every 30 minutes while it is on screen. Nothing is fetched in the
-background or while you use the TV. The last results are kept, so the panels show at once and
-survive a Wi-Fi drop; a panel with no data yet stays hidden.
-
-To change the place, the team or the news feed, edit the screensaver block in
-[`config.xml`](launcher/app/src/main/res/values/config.xml) and rebuild. The team is the number
-in its espn.com URL plus the sport path, e.g. Kansas men's basketball is
-`espn.com/mens-college-basketball/team/_/id/2305` → `team_id` 2305, `team_sport`
-`basketball/mens-college-basketball`. Leave `team_id` or `news_feed` empty to hide that panel.
 </details>
 
 ## Troubleshooting
